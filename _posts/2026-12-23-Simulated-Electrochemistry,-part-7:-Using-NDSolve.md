@@ -72,9 +72,11 @@ conc = With[
         c[t, 0] == 0, 
          c[t, xMax] == c0}, 
       c, {t, 0, tMax}, {x, 0, xMax}, 
-     Method -> {"MethodOfLines", "SpatialDiscretization" -> {"TensorProductGrid",        "MinPoints" -> 200}}]] (*<---*) 
+     Method -> {"MethodOfLines", "SpatialDiscretization" -> {"TensorProductGrid",   
+                   "MinPoints" -> 200}}]] (*<---*) 
  
-Plot[{conc[0, x], conc[10, x], conc[60, x]}, {x, 0, 2*10^-3}, 
+Plot[
+  {conc[0, x], conc[10, x], conc[60, x]}, {x, 0, 2*10^-3}, 
   PlotLegends -> {"t=0", "t=10 s", "t=60 s"}, 
   PlotRange -> All, AxesLabel -> {"m", "mM"}]
 ```
@@ -136,7 +138,8 @@ conc = With[
 Prima facie, it appears that this solves our wiggle problem near the electrode! 
 
 ```mathematica
-Plot[{conc[0, x], conc[10, x], conc[60, x]}, 
+Plot[
+  {conc[0, x], conc[10, x], conc[60, x]}, 
   {x, 0, 2*10^-3}, 
   PlotLegends -> {"t=0", "t=10 s", "t=60 s"}, 
   PlotRange -> All, 
@@ -193,6 +196,7 @@ v[t_] := 10. - t/3.
     cOx[t, xMax] == c0,                          (* usual far field conditions *)
     cRed[t, xMax] == 0}, 
     {cOx, cRed}, {t, 0, tMax}, {x, 0, xMax}]]
+
 ```
 
 ![1qw55z8gz07nb](/blog/images/2026/12/23/1qw55z8gz07nb.png)
@@ -271,7 +275,7 @@ ListLinePlot[
 
 ![00i7c6o7ku0z5](/blog/images/2026/12/23/00i7c6o7ku0z5.png)
 
-And in the footsteps of our [previous concentration profile simulation]({{ site.baseurl }}{% post_url 2026-09-10-Simulated-Electrochemistry,-part-6 %}), we can also watch the time evolution of the concentrations:
+And in the footsteps of our [previous concentration profile simulation]({{ site.baseurl }}{% post_url 2026-09-10-Simulated-Electrochemistry,-part-6 %}), we can also watch the time evolution of the concentrations:[^animation-direction]
 
 ```mathematica
 Animate[
@@ -314,3 +318,5 @@ ToJekyll["Simulated Electrochemistry, part 7: Using NDSolve", "chemistry mathema
 - **Part 5:** [Optimizing the Monte Carlo Simulation]({{ site.baseurl }}{% post_url 2026-08-12-Simulated-Electrochemistry,-part-5 %})
 - **Part 6:** [Concentration Profiles During Cyclic Voltammetry]({{ site.baseurl }}{% post_url 2026-09-10-Simulated-Electrochemistry,-part-6 %})
 - **Part 7:** Using NDSolve — *this post*
+
+[^animation-direction]: The exported MP4 in the browser loops forward and backward, while the notebook animation plays forward. To explicitly set forward playback in Wolfram, add [`AnimationDirection -> Forward`](https://reference.wolfram.com/language/ref/AnimationDirection.html) to `Animate` before exporting. If the MP4 still includes a backward pass, export a list of frames sampled in increasing order of `tt` from 0 to 60. The browser will replay that forward pass from the beginning.
