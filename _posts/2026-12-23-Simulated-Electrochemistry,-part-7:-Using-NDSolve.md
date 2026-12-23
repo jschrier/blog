@@ -5,9 +5,9 @@ tags: chemistry mathematica science teaching electrochem chiguiro
 ---
 
 
-Our [past electrochemical simulations](https://jschrier.github.io/blog/tag/electrochem) have focused on Monte Carlo methods, which are admitted not the typical way that people go about performing calculations.  A more standard way is to solve the differential equations numerically; fortunately, **Mathematica\[CloseCurlyQuote]s** **[NDSolve](https://reference.wolfram.com/language/ref/NDSolve.html)**  **is up to the task of simulating chronoamperometry and linear and cyclic voltammetry experiments...**
+Our [past electrochemical simulations](https://jschrier.github.io/blog/tag/electrochem) have focused on Monte Carlo methods, which are admitted not the typical way that people go about performing calculations.  A more standard way is to solve the differential equations numerically; fortunately, **Mathematica’s** **[NDSolve](https://reference.wolfram.com/language/ref/NDSolve.html)**  **is up to the task of simulating chronoamperometry and linear and cyclic voltammetry experiments...**
 
-Our task will be largely to reproduce the basic simulations from the [first tutorial: TODO: insert link]. We will begin by defining some experimental constants, chosen somewhat arbitrarily and a gratuitous [chiguiro](https://jschrier.github.io/blog/tag/chiguiro) image illustrating our intended comparison between differential equation and Monte Carlo solving: 
+Our task will be largely to reproduce the basic simulations from the [first tutorial]({{ site.baseurl }}{% post_url 2026-08-01-Simulated-Electrochemistry %}). We will begin by defining some experimental constants, chosen somewhat arbitrarily and a gratuitous [chiguiro](https://jschrier.github.io/blog/tag/chiguiro) image illustrating our intended comparison between differential equation and Monte Carlo solving:
 
 ```mathematica
 params = <|
@@ -101,7 +101,7 @@ With[
 
 *As an aside, for these notional parameters, the unit is very close to 1 uA, should you wish to leave it out.*
 
-This appears to correctly capture the exponential decay predicted by the [Cottrell equation](https://en.wikipedia.org/wiki/Cottrell_equation) and seen in [our previous Monte Carlo simulations TODO: internal link] which we can confirm by overlaying a Sqr[1/t] line as a guide to the eye:
+This appears to correctly capture the exponential decay predicted by the [Cottrell equation](https://en.wikipedia.org/wiki/Cottrell_equation) and seen in [our previous Monte Carlo simulations]({{ site.baseurl }}{% post_url 2026-08-01-Simulated-Electrochemistry %}#chronoamperometric-simulation) which we can confirm by overlaying a `Sqr[1/t]` line as a guide to the eye:
 
 ```mathematica
 With[
@@ -119,7 +119,7 @@ The wiggle at the early time of course messes up the derivative at x=0, leading 
 
 ### Aside: What about the Finite Element Solver?
 
-[NDSolve](http://reference.wolfram.com/language/ref/NDSolve.html) hides a lot of methodological tricks under the hood; one of them is an underlying [Finite Element solver.](http://reference.wolfram.com/language/FEMDocumentation/tutorial/SolvingPDEwithFEM.html)  Certain convenience functions, like [DiffusionPDETerm](http://reference.wolfram.com/language/ref/DiffusionPDETerm.html) and [DirichletCondition](http://reference.wolfram.com/language/ref/DirichletCondition.html),  turn this on automatically:
+[NDSolve](http://reference.wolfram.com/language/ref/NDSolve.html) hides a lot of methodological tricks under the hood; one of them is an underlying [Finite Element solver.](http://reference.wolfram.com/language/FEMDocumentation/tutorial/SolvingPDEwithFEM.html)  Certain convenience functions, like [DiffusionPDETerm](http://reference.wolfram.com/language/ref/DiffusionPDETerm.html) and [DirichletCondition](http://reference.wolfram.com/language/ref/DirichletCondition.html), turn this on automatically:
 
 ```mathematica
 Clear[c, t, x] 
@@ -131,10 +131,10 @@ conc = With[
    {xMax = 10. Sqrt[d0*tMax]}, 
    
    NDSolveValue[
-     {D[c[t, x], t] + DiffusionPDETerm[{c[t, x], {x}}, d0] == 0,(* alternatively: D[c[t,x],t]==d0* D[c[t,x],{x,2}]  *)
+     {D[c[t, x], t] + DiffusionPDETerm[{c[t, x], {x}}, d0] == 0, (* alternatively: D[c[t,x],t]==d0* D[c[t,x],{x,2}]  *)
      c[0, x] == c0 , 
-     DirichletCondition[c[t, x] == 0, x == 0], (*alternatively: c[t,0]==0 *)
-     DirichletCondition[c[t, x] == c0, x == xMax]}, (*alternatively: c[t,xMax]==c0 *)
+     DirichletCondition[c[t, x] == 0, x == 0],                   (*alternatively: c[t,0]==0 *)
+     DirichletCondition[c[t, x] == c0, x == xMax]},              (*alternatively: c[t,xMax]==c0 *)
      c, {t, 0, tMax}, {x, 0, xMax}]]
 ```
 
@@ -185,7 +185,7 @@ With[
 
 **SO, WITH THAT BEING SAID...** We shall just pursue this using the other methods.
 
-As in our previous study, we will consider a non-dimensionalized applied potential (i.e., setting the redox potential of our species to be our zero, and working in units of *nF/RT*.   We start with a linear ramp going from 10 pseudovolts (i.e., 10 nF/RT) and ramping down to -10 pseudovolts linearly over the courses of our 60 second experiment.    As for initial conditions, we start with all species initially oxidized (with the same initial conditions as above), with uniform concentration, and use our favorite Boltzmann\[CloseCurlyQuote]s law to determine the equilibrium at the electrode (aka the Nernst boundary condition), along with the necessary flux boundary bondition.  A small trick is that we specify the initial conditions at equilibrium to avoid a discontinuity.
+As in our previous study, we will consider a non-dimensionalized applied potential (i.e., setting the redox potential of our species to be our zero, and working in units of *nF/RT*).   We start with a linear ramp going from 10 pseudovolts (i.e., 10 nF/RT) and ramping down to -10 pseudovolts linearly over the courses of our 60 second experiment.    As for initial conditions, we start with all species initially oxidized (with the same initial conditions as above), with uniform concentration, and use our favorite Boltzmann’s law to determine the equilibrium at the electrode (aka the Nernst boundary condition), along with the necessary flux boundary bondition.  A small trick is that we specify the initial conditions at equilibrium to avoid a discontinuity.
 
 ```mathematica
 (* define the applied voltage *)
@@ -223,7 +223,7 @@ GraphicsRow@
 
 ![1kfrr8y00h63l](/blog/images/2026/12/23/1kfrr8y00h63l.png)
 
-Combine the external potentail and current plots together (ordinarily I would try to do this with a ParametricPlot, but for some reason it did not work, so I gave up and just generated a Table of values and ListPlot it instead) to yield the typical visualization:
+Combine the external potential and current plots together (ordinarily I would try to do this with a ParametricPlot, but for some reason it did not work, so I gave up and just generated a Table of values and ListPlot it instead) to yield the typical visualization:
 
 ```mathematica
 With[
@@ -284,12 +284,12 @@ With[
    Table[{v[t], - unit*Derivative[0, 1][concOx][t, 0]*10^6}, {t, 0, 60, 0.1}], 
    Frame -> True, 
    FrameLabel -> {"nF(E-E')/RT", "current (uA)"}, 
-   Epilog -> {Red, Thick, Arrow[{{9, -1000}, {7.5, -1000}}]}]]
+   Epilog -> {Red, Thick, Arrow[{ {9, -1000}, {7.5, -1000}}]}]]
 ```
 
 ![0s4jxmwflhi38](/blog/images/2026/12/23/0s4jxmwflhi38.png)
 
-And in the footsteps of our [previous concentration profile simulation TODO internal link], we can also watch the time evolution of the concentrations:
+And in the footsteps of our [previous concentration profile simulation]({{ site.baseurl }}{% post_url 2026-09-10-Simulated-Electrochemistry,-part-6 %}), we can also watch the time evolution of the concentrations:
 
 ```mathematica
 Animate[
@@ -306,13 +306,12 @@ Animate[
 
 ```
 
-![0g5a867sopoyd](/blog/images/2026/12/23/0g5a867sopoyd.png)
+<video controls autoplay loop muted playsinline poster="/blog/images/2026/12/23/0g5a867sopoyd.png" style="max-width: 100%; height: auto;">
+  <source src="/blog/images/2026/12/23/ndsolve_cv.mp4" type="video/mp4">
+  Your browser does not support embedded video. <a href="/blog/images/2026/12/23/ndsolve_cv.mp4">Download the animation</a>.
+</video>
 
-```
-(*"ndsolve_cv.mp4"*)
-```
-
-Having reproduced the standard IUPAC-style  duck-plot that one expects, it is left as an exercise for the reader to reproduce some of the other behaviors studied in the Monte Carlo version, such as the [Randles-Svevcvi'k equation TODO link], [chemically irreversible reactions TODO link], or [anodic stripping TODO link].   In future work, we might consider implementing the finite difference method from scratch, but for now this is a good place to stop. 
+Having reproduced the standard IUPAC-style  duck-plot that one expects, it is left as an exercise for the reader to reproduce some of the other behaviors studied in the Monte Carlo version, such as the [Randles–Ševčík equation]({{ site.baseurl }}{% post_url 2026-08-05-Simulated-Electrochemistry,-part-2 %}), [chemically irreversible reactions]({{ site.baseurl }}{% post_url 2026-08-07-Simulated-Electrochemistry,-part-3:-Irreversible-CV %}), or [anodic stripping]({{ site.baseurl }}{% post_url 2026-08-10-Simulated-Electrochemistry,-part-4:-Anodic-Stripping-Voltammetry %}).   In future work, we might consider implementing the finite difference method from scratch, but for now this is a good place to stop.
 
 ```mathematica
 ImageSynthesize["A capybara and a duck, reading an electrochemistry textbook together"]
@@ -323,3 +322,13 @@ ImageSynthesize["A capybara and a duck, reading an electrochemistry textbook tog
 ```mathematica
 ToJekyll["Simulated Electrochemistry, part 7: Using NDSolve", "chemistry mathematica science teaching electrochem chiguiro"]
 ```
+
+## Simulated Electrochemistry
+
+- **Part 1:** [Monte Carlo Simulation of Diffusion, Chronoamperometry, Linear & Cyclic Voltammetry]({{ site.baseurl }}{% post_url 2026-08-01-Simulated-Electrochemistry %})
+- **Part 2:** [Reproducing the Randles–Ševčík Relation]({{ site.baseurl }}{% post_url 2026-08-05-Simulated-Electrochemistry,-part-2 %})
+- **Part 3:** [Irreversible Cyclic Voltammetry and Quantification]({{ site.baseurl }}{% post_url 2026-08-07-Simulated-Electrochemistry,-part-3:-Irreversible-CV %})
+- **Part 4:** [Anodic Stripping Voltammetry]({{ site.baseurl }}{% post_url 2026-08-10-Simulated-Electrochemistry,-part-4:-Anodic-Stripping-Voltammetry %})
+- **Part 5:** [Optimizing the Monte Carlo Simulation]({{ site.baseurl }}{% post_url 2026-08-12-Simulated-Electrochemistry,-part-5 %})
+- **Part 6:** [Concentration Profiles During Cyclic Voltammetry]({{ site.baseurl }}{% post_url 2026-09-10-Simulated-Electrochemistry,-part-6 %})
+- **Part 7:** Using NDSolve — *this post*
