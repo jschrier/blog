@@ -28,6 +28,8 @@ I found enjoyed the metal casting and CNC courses the most. (Also, you get a fre
 
 (24 Sep 2026) I also completed in the in-person metal casting course at Penn State (in January 2026) as well as the subsequent online courses on advanced casting and magnesium metallurgy.
 
+(26 Oct 2026) [Composites at home easy kit](https://www.youtube.com/watch?v=25PmqM24HEk&t=1238s)
+
 # Reading list
 
 - There's an new open access [npj Advanced Manufacturing](https://www.nature.com/npjadvmanuf/) journal (started late 2024), which might be a source for ideas...
