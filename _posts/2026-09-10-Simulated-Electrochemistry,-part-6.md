@@ -102,3 +102,4 @@ ToJekyll["Simulated Electrochemistry, part 6", "chemistry mathematica montecarlo
 - **Part 4:** [Anodic Stripping Voltammetry]({{ site.baseurl }}{% post_url 2026-08-10-Simulated-Electrochemistry,-part-4:-Anodic-Stripping-Voltammetry %})
 - **Part 5:** [Optimizing the Monte Carlo Simulation]({{ site.baseurl }}{% post_url 2026-08-12-Simulated-Electrochemistry,-part-5 %})
 - **Part 6:** Concentration Profiles During Cyclic Voltammetry — *this post*
+- **Part 7:** [Using NDSolve]({{ site.baseurl }}{% post_url 2026-12-23-Simulated-Electrochemistry,-part-7:-Using-NDSolve %})
