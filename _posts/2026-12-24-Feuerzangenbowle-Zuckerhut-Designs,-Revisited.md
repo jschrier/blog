@@ -59,6 +59,7 @@ Three years ago, [Crayonfou](https://crayonfou.com) and I [speculated on whimsic
 
 # Thoughts for next time
 
+- **Reflection:** I'm really pretty amazed at how well this worked out.  Obviously image generation has vastly improved since 2023, but what astounded me was that GPT-6 could generate decent 3d models from the images. 
 - Lettering did not come out well on the library or monk---probably just omit them in a future design.  Similarly, the "PARIS" letters on the skyline were inconsistent, and could probably be omitted.
 - The figure of the monk was not as pronounced as I would have liked, and could use a deeper relief. I did a bit of fiddling on this but never printed it.
 - Paris was a real winner, but perhaps make the Arc de Triomphe & Notre Dame bigger. 
