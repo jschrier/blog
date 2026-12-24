@@ -50,3 +50,7 @@ ServiceExecute["OpenAI", "ImageCreate",
 ```
 
 ![1pqjudye5e1z3](/blog/images/2023/12/16/1pqjudye5e1z3.png)
+
+# Parerga and Paralipomena
+
+Three years later, [we 3D-printed molds and cast custom sugar cones]({{ site.baseurl }}{% post_url 2026-12-24-Feuerzangenbowle-Zuckerhut-Designs,-Revisited %}), including a Paris skyline that we lit over the Feuerzangenbowle.
