@@ -28,6 +28,7 @@ There's clearly a shadow curriculum here, which is teaching students how to know
 - Biochemistry: Fermentation science
 - Geology:  Terroir
 - Business: The business of the global wine trade
+    - Alumna invite: [Gabriella Macari GSB '09 Master of Wine and co-founder of Cab Franc Fowrward](https://now.fordham.edu/fordham-magazine/gabriella-macari-from-family-vineyard-to-master-of-wine/)
 - Engineering:  Natural cork, synthetic cork, and screw caps---control of oxygen, mechanization, perception of value.
 - Law: Regional designation laws 
 - Medicine: Health effects of alcohol (is 1 glass of wine per day healthy or a statistical goof)
